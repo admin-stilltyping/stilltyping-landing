@@ -1,5 +1,5 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
-import { portalUrl, isCloudflarePreview } from '../config.mjs'
+import { isCloudflarePreview } from '../config.mjs'
 import { publicPages, unlistedPages } from '../.ssr/entry-server.js'
 
 const source = new URL('../.vercel/output/static/', import.meta.url)
@@ -22,7 +22,7 @@ for (const page of [...publicPages, ...unlistedPages]) {
 // 404.html at the root makes Cloudflare return it with a real 404 status for any
 // missing URL, so no catch-all rule is needed (and none must be added: a
 // `/* /index.html 200` rule would turn every missing URL into the homepage).
-const redirects = ['login', 'signup'].map(path => `/${path} ${portalUrl}/${path} 302`)
+const redirects = ['/login', '/login/', '/signup', '/signup/'].map(path => `${path} /sign-in 302`)
 await writeFile(new URL('_redirects', output), redirects.join('\n') + '\n')
 
 const preview = isCloudflarePreview()

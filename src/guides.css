@@ -14,7 +14,6 @@
 .nl-guide h1 { font-size: clamp(38px, 4.3vw, 60px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
 .nl-guide-hero > div > p { margin-top: 24px; color: var(--nl-muted); font-size: 17px; line-height: 1.8; }
 .nl-guide-hero .nl-button { margin-top: 30px; }
-.nl-guide-note { display: block; font-size: 12px; color: var(--nl-muted); margin-top: 14px; }
 .nl-guide-conversation { background: var(--nl-panel); padding: 28px; border: 1px solid var(--nl-line); border-radius: 18px; }
 .nl-guide-example-label { font-size: 13px; color: var(--nl-muted); }
 .nl-guide-conversation p { font-size: 15px; line-height: 1.7; padding: 18px; border-radius: 12px; }

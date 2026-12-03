@@ -69,9 +69,9 @@ The build contains prerendered public pages (`/support` is published as
 Production retains the `https://stilltyping.in` canonical domain.
 
 `/privacy` is served directly by this project and lists `support@stilltyping.in`.
-`/login` and `/signup` redirect to `https://app.stilltyping.in`. The business
-portal and API are separate deployments; publishing this landing page does not
-restore an unavailable API.
+`/login` and `/signup` redirect to `/sign-in`. The sign-in page starts Google
+authentication through the Instagram automation dashboard at
+`https://automation.stilltyping.in`.
 
 GoDaddy is the registrar and Cloudflare hosts DNS. Preserve MX, SPF, DKIM,
 DMARC, autodiscovery, domain-connect, Google verification, and CAA records when
@@ -94,8 +94,7 @@ social previews; no customer ratings, prices or performance claims are invented.
 
 `sitemap.xml` includes only these canonical public URLs. `robots.txt` points to
 the sitemap and allows crawling. Missing URLs return the 404 document with an
-HTTP 404 status and `noindex`, instead of returning the homepage. `/login`,
-and `/signup` redirect to the business portal. `/privacy` stays on this site.
+HTTP 404 status and `noindex`, instead of returning the homepage.
 
 The `www.stilltyping.in` and `stilltyping-landing.vercel.app` hosts redirect
 permanently to `https://stilltyping.in`. Preview deployment hostnames are left

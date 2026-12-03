@@ -73,7 +73,7 @@ test('unknown URLs return a real, non-indexable 404 instead of the homepage', as
   }
 })
 
-test('legacy hosts and duplicate path forms redirect to canonical URLs; portal actions still work', async () => {
+test('legacy hosts, duplicate paths and old login links redirect to their current URLs', async () => {
   for (const host of ['www.stilltyping.in', 'stilltyping-landing.vercel.app']) {
     // Node fetch does not forward a caller-supplied Host header.
     const response = await new Promise((resolve, reject) => {
@@ -90,11 +90,14 @@ test('legacy hosts and duplicate path forms redirect to canonical URLs; portal a
     assert.equal(response.status, 308)
     assert.equal(response.headers.get('location'), '/website-chatbot')
   }
-  for (const path of ['/login', '/signup/']) {
+  for (const path of ['/login', '/login/', '/signup', '/signup/']) {
     const response = await fetch(base + path, { redirect: 'manual' })
     assert.equal(response.status, 307)
-    assert.equal(response.headers.get('location'), 'https://app.stilltyping.in' + path.replace(/\/$/, ''))
+    assert.equal(response.headers.get('location'), '/sign-in')
   }
+  const signIn = await fetch(base + '/signup')
+  assert.equal(signIn.status, 200)
+  assert.match(await signIn.text(), /Continue with Google/)
 })
 
 test('all public pages are internally discoverable and their local assets exist', async () => {
@@ -105,9 +108,7 @@ test('all public pages are internally discoverable and their local assets exist'
     // rather than shipping as a broken picture.
     const assets = [...html.matchAll(/(?:src|srcset|href)="(\/[^"\s,]+\.(?:js|mjs|css|png|jpe?g|webp|avif|svg|ico|woff2?))"/gi)].map(match => match[1])
     for (const asset of new Set(assets)) assert.equal((await fetch(base + asset)).status, 200, asset)
-    // Every page has to offer a way to start. /sign-in (in the header) is the way into the
-    // Instagram product; the guide pages also point at the portal they describe.
-    const start = ['href="/sign-in"', 'href="https://app.stilltyping.in/signup"', 'href="https://automation.stilltyping.in/"']
+    const start = ['href="/sign-in"', 'href="https://automation.stilltyping.in/"']
     assert.ok(start.some(link => html.includes(link)), path + ' offers a way to start')
   }
 })

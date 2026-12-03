@@ -4,7 +4,6 @@ import { PrivacyPage } from './PrivacyPage'
 import { SupportPage } from './SupportPage'
 import { SignInPage } from './SignInPage'
 import { LandingPage } from './LandingPage'
-import { PageLink } from './PageLink'
 import { ProductLinks } from './ProductLinks'
 import { guides, type ProductGuide } from './content'
 import './landing.css'
@@ -15,10 +14,10 @@ function GuideChrome({ children }: { children: ReactNode }) {
     <a className="nl-skip" href="#main">Skip to content</a>
     <header className="nl-header"><div className="nl-header-inner">
       <a className="nl-wordmark" href="/" aria-label="stilltyping home"><img className="nl-brand-mark" src="/stilltyping.png" width="36" height="36" alt="" /><span>stilltyping</span></a>
-      <PageLink className="nl-button nl-button-small nl-button-glass" to="/signup">Request your workspace<ArrowRight size={14} aria-hidden="true" /></PageLink>
+      <a className="nl-button nl-button-small nl-button-glass" href="/sign-in">Sign in<ArrowRight size={14} aria-hidden="true" /></a>
     </div></header>
     {children}
-    <footer className="nl-footer nl-container"><div className="nl-footer-top"><a href="/" className="nl-wordmark">stilltyping</a><nav aria-label="Footer navigation"><a href="/">Home</a><PageLink to="/login">Log in</PageLink><a href="/support">Support</a><PageLink to="/privacy">Privacy policy</PageLink></nav></div></footer>
+    <footer className="nl-footer nl-container"><div className="nl-footer-top"><a href="/" className="nl-wordmark">stilltyping</a><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/sign-in">Log in</a><a href="/support">Support</a><a href="/privacy">Privacy policy</a></nav></div></footer>
   </div>
 }
 
@@ -26,7 +25,7 @@ function GuidePage({ guide }: { guide: ProductGuide }) {
   return <GuideChrome><main id="main" className="nl-container">
     <nav className="nl-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{guide.label}</span></nav>
     <section className="nl-guide-hero">
-      <div><h1>{guide.heading}</h1><p>{guide.intro}</p><PageLink className="nl-button nl-button-primary" to="/signup">Request your workspace<ArrowRight size={16} aria-hidden="true" /></PageLink><span className="nl-guide-note">Account approval and feature setup are required.</span></div>
+      <div><h1>{guide.heading}</h1><p>{guide.intro}</p><a className="nl-button nl-button-primary" href="/sign-in">Try Instagram automation<ArrowRight size={16} aria-hidden="true" /></a></div>
       <aside className="nl-guide-conversation" aria-label="Example conversation"><span className="nl-guide-example-label">Example conversation</span><p className="nl-guide-question">{guide.example.question}</p><p className="nl-guide-answer">{guide.example.answer}</p><small>{guide.example.note}</small></aside>
     </section>
     <div className="nl-guide-body"><nav className="nl-guide-contents" aria-label="On this page"><span>On this page</span>{guide.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.heading}</a>)}<a href="#get-started">Get started</a><a href="#questions">Common questions</a></nav>
